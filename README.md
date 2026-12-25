@@ -222,3 +222,20 @@ supabase/
 - **Day 7**: hỗ trợ file PDF/EPUB/DOCX khi nhập truyện gốc, nút lập chỉ
   mục lại toàn bộ truyện, hoàn thiện giao diện mobile, test với truyện
   thật và deploy bản chính.
+
+## Convert truyện (Trung -> Việt)
+
+Trang `/convert`: upload file .txt full bộ, nhiều file .txt từng chương,
+file .zip chứa các chương, hoặc chọn/kéo thả cả thư mục chương; web tự nhận
+encoding (UTF-8/GBK/UTF-16), tách chương (第X章/Chapter N), rồi convert
+nhanh toàn bộ sang tiếng Việt kiểu VietPhrase (longest-match, không phải
+dịch AI). Bản convert + bản gốc lưu trong IndexedDB của trình duyệt
+(chưa đồng bộ Supabase), đọc tại `/convert/[bookId]` với mục lục, song
+ngữ gốc/convert và Names riêng ghi đè từ điển cho từng bộ.
+
+Từ điển `data/vietphrase-dict.txt.gz` (~1,45 triệu mục, không commit vào
+repo — `prebuild` tự tải và dựng lại khi build, kể cả trên Vercel) được gộp từ
+dataset Hugging Face
+[raikiri1498/vietpharse](https://huggingface.co/datasets/raikiri1498/vietpharse)
+(phienam.txt + vietpharse.txt + pronouns.txt) — cảm ơn tác giả dataset.
+Dựng lại từ điển thủ công: `node scripts/build-dict.mjs --force`.

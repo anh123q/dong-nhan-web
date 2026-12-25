@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  // Từ điển convert (data/vietphrase-dict.txt.gz) được đọc bằng fs lúc
+  // chạy; khai báo để file được đóng gói kèm route /api/convert khi deploy.
+  outputFileTracingIncludes: {
+    "/api/convert": ["./data/**/*"],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   // Không cache trang ở phía client: dữ liệu truyện/chương thay đổi sau

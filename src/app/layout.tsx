@@ -31,6 +31,9 @@ export default function RootLayout({
               <Link href="/nhap" className="text-stone-700 hover:text-amber-700">
                 Nhập truyện gốc
               </Link>
+              <Link href="/convert" className="text-stone-700 hover:text-amber-700">
+                Convert truyện
+              </Link>
             </nav>
           </div>
         </header>

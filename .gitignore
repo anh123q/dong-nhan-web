@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# từ điển convert: sinh lúc build từ dataset HF (scripts/build-dict.mjs)
+/data/vietphrase-dict.txt.gz
